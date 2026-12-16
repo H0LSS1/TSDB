@@ -1,4 +1,4 @@
-// 本文件按照简历中的口径执行一次可复现的本地存储基准。
+// 本文件执行一次可复现的本地存储性能基准。
 //
 // 基准口径：
 // 1. 创建 10 个设备文件，每个设备写入 100000 条记录，总计 1000000 条。
@@ -127,7 +127,7 @@ int run_benchmark() {
     // 使用独立目录，避免污染项目已有数据。
     const std::filesystem::path data_directory =
         std::filesystem::temp_directory_path() /
-        "tsdb_resume_benchmark";
+        "tsdb_storage_benchmark";
     std::error_code filesystem_error;
     std::filesystem::remove_all(data_directory, filesystem_error);
     std::filesystem::create_directories(
@@ -156,7 +156,7 @@ int run_benchmark() {
             return 1;
         }
 
-        // 按简历中的批大小循环追加。
+        // 按固定批大小循环追加。
         for (std::size_t start = 0;
              start < kRecordsPerDevice;
              start += kBatchSize) {
@@ -250,7 +250,7 @@ int run_benchmark() {
         );
     }
 
-    // 输出与简历指标一一对应的结果。
+    // 输出与测试配置对应的结果。
     const double write_seconds =
         std::chrono::duration<double>(write_end - write_begin).count();
     const double total_records =

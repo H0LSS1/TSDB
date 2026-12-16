@@ -84,7 +84,7 @@ build/tsdb_epoll_server data 9000 0 4 256 30000
 按 10 台设备、累计 100 万条记录、256 条/批的口径运行存储基准：
 
 ```bash
-build/tsdb_resume_benchmark
+build/tsdb_storage_benchmark
 ```
 
 运行 10 客户端、100 个 TCP 查询请求的压力测试：

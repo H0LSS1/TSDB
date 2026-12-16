@@ -299,14 +299,14 @@ target_link_libraries(tsdb_epoll_server
         tsdb_core
 )
 
-# 创建按照简历口径运行的存储性能基准程序。
-add_executable(tsdb_resume_benchmark
+# 创建存储性能基准程序。
+add_executable(tsdb_storage_benchmark
     # 指定性能基准源文件。
-    tools/tsdb_resume_benchmark.cpp
+    tools/tsdb_storage_benchmark.cpp
 )
 
 # 将核心存储库链接到性能基准程序。
-target_link_libraries(tsdb_resume_benchmark
+target_link_libraries(tsdb_storage_benchmark
     PRIVATE
         tsdb_core
 )
